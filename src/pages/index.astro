@@ -9,7 +9,7 @@ import LightStream from '../components/LightStream.astro';
 import { siGithub, siYoutube, type SimpleIcon } from 'simple-icons';
 import { Image } from 'astro:assets';
 import photo from '../assets/mark-jayson-aguda.jpg';
-import { profile, about, skills, experience, education, licenses, hackerrank, teaching } from '../data/profile';
+import { profile, about, skills, showExperience, experience, education, licenses, hackerrank, teaching } from '../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const projectGroups = [
@@ -92,6 +92,7 @@ const sectionTitle = 'font-mono text-2xl font-bold tracking-tight';
     </dl>
   </section>
 
+  {showExperience && (
   <section id="experience" class="scroll-mt-20 py-12">
     <h2 class={sectionTitle} data-reveal><span aria-hidden="true" class="text-accent dark:text-accent-soft">{'// '}</span><span class="lowercase">Experience</span></h2>
     <ol class="mt-6 space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">
@@ -113,6 +114,7 @@ const sectionTitle = 'font-mono text-2xl font-bold tracking-tight';
       ))}
     </ol>
   </section>
+  )}
 
   <section id="education" class="scroll-mt-20 py-12">
     <h2 class={sectionTitle} data-reveal><span aria-hidden="true" class="text-accent dark:text-accent-soft">{'// '}</span><span class="lowercase">Education</span></h2>

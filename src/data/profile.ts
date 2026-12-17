@@ -33,6 +33,9 @@ export const skills: Record<string, string[]> = {
   Mobile: ['Flutter (Dart)', 'Android (Java)', 'Jetpack Compose'],
 };
 
+// Off: the Experience section and its nav link are not rendered. The data below stays; set to true to show them again.
+export const showExperience = false;
+
 export const experience = [
   {
     company: 'Full Scale',
